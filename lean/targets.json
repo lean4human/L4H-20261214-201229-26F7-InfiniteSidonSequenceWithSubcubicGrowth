@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-201229-26F7-InfiniteSidonSequenceWithSubcubicGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4f9a46349b5ea5cca68d86fab845bf5e8a975354c501a3aa1f9161d78a6afa4e",
+      "source": {
+        "revision": "cd14281377dce9e4caf7ef7728c42300917c6f97",
+        "path": "README.md",
+        "sha256": "579d2bdaca68ed6aa4169016825f458d7ecc14c749a8a8511ba1252ede901441",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 98 (PDF p. 10). The question offering one hundred dollars and the parenthetical added in proof.",
+        "prior_credit": "Erdős posed the subcubic question and credits Miklós Ajtai, János Komlós and Endre Szemerédi with an affirmative answer in the printed proof note. The proof appears in their separate paper. Cilleruelo independently provides a construction whose enumeration has a smaller power exponent than three."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an infinite $B_2$ sequence in the printed sense with $a_k=o(k^3)$? Equivalently, for every real $\\eta>0$ there must be a nonnegative integer $K$ such that\n$$\na_k<\\eta k^3 \\qquad (k>K).\n$$",
+          "title": "Erdős’s subcubic growth question for infinite Sidon sequences",
+          "value": "The assertion isolates the first improvement on the cubic enumeration bound and specifies exactly what an affirmative construction has to achieve."
+        },
+        "zh": {
+          "statement": "是否存在一条按原刊定义的无限 $B_2$ 序列，使得 $a_k=o(k^3)$？等价地，对每个实数 $\\eta>0$，都存在非负整数 $K$，使得\n$$\na_k<\\eta k^3 \\qquad (k>K)\n$$",
+          "title": "Erdős 关于无限 Sidon 序列的次三次增长问题",
+          "value": "固定超越三次增长上界的原问，并明确一条有效见证必须满足的极限条件。"
+        }
+      }
+    }
+  }
 }
