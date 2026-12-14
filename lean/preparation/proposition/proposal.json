@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an infinite $B_2$ sequence in the printed sense with $a_k=o(k^3)$?",
+      "id": "infinite-sequence",
+      "lean_fragment": "∃ a : ℕ → ℕ, ErdosSidonDistinctSums a ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence consists of positive integers with $1\\le a_1<a_2<\\cdots$.",
+      "id": "positive-increasing-terms",
+      "lean_fragment": "0 < a 0 ∧ StrictMono a ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All sums of at most two distinct terms must be different for different choices of terms. Thus the sums $a_i+a_j$ with $i<j$ are pairwise distinct and none equals a single term.",
+      "id": "distinct-pairs",
+      "lean_fragment": "(∀ i j k l : ℕ, i < j → k < l →\n      a i + a j = a k + a l → i = k ∧ j = l) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "因此，$i<j$ 时的 $a_i+a_j$ 两两不同，且均不等于任何单项。空和若计入，其值为零。",
+      "id": "different-lengths",
+      "lean_fragment": "(∀ i j k : ℕ, i < j → a i + a j ≠ a k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every real $\\eta>0$ there must be a nonnegative integer $K$ such that\n$$\na_k<\\eta k^3 \\qquad (k>K).\n$$",
+      "id": "little-o",
+      "lean_fragment": "∀ η : ℝ, 0 < η → ∃ K : ℕ, ∀ k : ℕ, K < k →\n      (a (k - 1) : ℝ) < η * (k : ℝ) ^ (3 : ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4bc7d9289ceb42f832549f3875988c6827806446",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the short-sum convention from the printed source and states the eventual growth inequality for every positive tolerance.",
+      "credit": "Simon Sidon introduced the class of sequences. Paul Erdős posed the subcubic question and credited Miklós Ajtai, János Komlós and Endre Szemerédi with its solution in the published proof note. Javier Cilleruelo later gave a separate explicit construction that also answers the question.",
+      "motivation": "Erdős asked whether the cubic growth bound from the greedy construction could be improved by a factor that tends to infinity while preserving uniqueness of the short sums.",
+      "statement": "Does there exist an infinite $B_2$ sequence in the printed sense with $a_k=o(k^3)$? Equivalently, for every real $\\eta>0$ there must be a nonnegative integer $K$ such that\n$$\na_k<\\eta k^3 \\qquad (k>K).\n$$",
+      "title": "Erdős’s subcubic growth question for infinite Sidon sequences"
+    },
+    "zh": {
+      "contribution": "形式化目标保留原刊的短和约定，并将增长要求写成对每个正阈值最终都成立的严格不等式。",
+      "credit": "Simon Sidon 引入这类数列。Paul Erdős 提出本次三次子问，并在校样附记中把解答归功于 Miklós Ajtai、János Komlós 和 Endre Szemerédi。Javier Cilleruelo 后来给出了另一种足以回答原问的显式构造。",
+      "motivation": "贪心构造给出三次增长上界。Erdős 问能否让项的增长比这一上界慢一个趋于无穷的因子，同时保持短和的唯一性。",
+      "statement": "是否存在一条按原刊定义的无限 $B_2$ 序列，使得 $a_k=o(k^3)$？等价地，对每个实数 $\\eta>0$，都存在非负整数 $K$，使得\n$$\na_k<\\eta k^3 \\qquad (k>K)\n$$",
+      "title": "Erdős 关于无限 Sidon 序列的次三次增长问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-201229-26F7-InfiniteSidonSequenceWithSubcubicGrowth",
+  "review_scope": {
+    "boundary_cases": "The first printed term is at Lean index zero. The threshold may be zero, so the guard excludes comparison at printed index zero. The empty sum is zero and every singleton or pair sum is positive.",
+    "correspondence": {
+      "conclusion": "One sequence satisfies the short-sum requirements and has its terms divided by the cube of the one-based index tend to zero.",
+      "correspondence": "The natural-number function uses index zero for the first printed term. At a one-based index k above K, the value stored at k minus one is the term used in the manuscript.",
+      "definitions": "The source forms sums using zero-one coefficients with total at most two. Strictly increasing positive terms handle the empty and singleton sums. Ordered pairs represent two-element choices.",
+      "hypotheses": "All entries are positive integers in strict order. Each pair consists of two distinct indices. The tolerance in the eventual comparison is a positive real number.",
+      "reviewer": "site-review-7Qy31wQi_jBT7AAfn-kQk1Ob9-GHJG_hpBcTzlVTsXs",
+      "scope": "The fixed proposition is the existential subcubic question. The near-quadratic conjecture, the representation-function questions and the higher-order or finite-set questions use different conditions.",
+      "source_statement": "Erdős 1980, printed p. 98, PDF p. 10, first paragraph and the paragraph containing the one-hundred-dollar subcubic question and its proof note."
+    },
+    "dependencies": "The comparison uses the ordinary strict order on natural numbers, real coercions and real multiplication. The fixed literature proof is Cilleruelo's arXiv:1209.0326v2, Theorem 1.2 and Section 2.4. Formal acceptance belongs to the problem repository CI.",
+    "domains": "The sequence and its indices range over natural numbers, the initial term is positive, and the growth comparison is over the reals after coercing the term and the index.",
+    "nonvacuity": "A function on all natural numbers with strict growth supplies infinitely many distinct terms. Its bounds are required at every index past each finite threshold. Cilleruelo's odd affine image supplies such a witness.",
+    "preparer": "site-publication-4bc7d9289ceb42f832549f3875988c6827806446",
+    "reviewer": "site-review-7Qy31wQi_jBT7AAfn-kQk1Ob9-GHJG_hpBcTzlVTsXs",
+    "source_sha256": "d422ab7bdd6e9a94ae029aaafb43987d1d3db2ae3328d1670194421ba69f45eb",
+    "target_digest": "4f9a46349b5ea5cca68d86fab845bf5e8a975354c501a3aa1f9161d78a6afa4e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 98 (PDF p. 10). The question offering one hundred dollars and the parenthetical added in proof.",
+    "path": "README.md",
+    "prior_credit": "Erdős posed the subcubic question and credits Miklós Ajtai, János Komlós and Endre Szemerédi with an affirmative answer in the printed proof note. The proof appears in their separate paper. Cilleruelo independently provides a construction whose enumeration has a smaller power exponent than three.",
+    "revision": "4bc7d9289ceb42f832549f3875988c6827806446",
+    "sha256": "d422ab7bdd6e9a94ae029aaafb43987d1d3db2ae3328d1670194421ba69f45eb"
+  },
+  "source_digest": "d422ab7bdd6e9a94ae029aaafb43987d1d3db2ae3328d1670194421ba69f45eb",
+  "sources": {
+    "README.md": {
+      "sha256": "d422ab7bdd6e9a94ae029aaafb43987d1d3db2ae3328d1670194421ba69f45eb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- The natural-number index 0 stands for the first term of the sequence.\ndef ErdosSidonDistinctSums (a : ℕ → ℕ) : Prop :=\n  0 < a 0 ∧ StrictMono a ∧\n    (∀ i j k l : ℕ, i < j → k < l →\n      a i + a j = a k + a l → i = k ∧ j = l) ∧\n    (∀ i j k : ℕ, i < j → a i + a j ≠ a k)\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, ErdosSidonDistinctSums a ∧\n    ∀ η : ℝ, 0 < η → ∃ K : ℕ, ∀ k : ℕ, K < k →\n      (a (k - 1) : ℝ) < η * (k : ℝ) ^ (3 : ℕ)\n",
+    "state": "preparing",
+    "target_digest": "4f9a46349b5ea5cca68d86fab845bf5e8a975354c501a3aa1f9161d78a6afa4e"
+  },
+  "target_id": "proposition"
+}
