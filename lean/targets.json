@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4f9a46349b5ea5cca68d86fab845bf5e8a975354c501a3aa1f9161d78a6afa4e",
-      "source": {
-        "revision": "4bc7d9289ceb42f832549f3875988c6827806446",
-        "path": "README.md",
-        "sha256": "d422ab7bdd6e9a94ae029aaafb43987d1d3db2ae3328d1670194421ba69f45eb",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 98 (PDF p. 10). The question offering one hundred dollars and the parenthetical added in proof.",
-        "prior_credit": "Erdős posed the subcubic question and credits Miklós Ajtai, János Komlós and Endre Szemerédi with an affirmative answer in the printed proof note. The proof appears in their separate paper. Cilleruelo independently provides a construction whose enumeration has a smaller power exponent than three."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an infinite $B_2$ sequence in the printed sense with $a_k=o(k^3)$? Equivalently, for every real $\\eta>0$ there must be a nonnegative integer $K$ such that\n$$\na_k<\\eta k^3 \\qquad (k>K).\n$$",
@@ -35,7 +23,43 @@
           "title": "Erdős 关于无限 Sidon 序列的次三次增长问题",
           "value": "固定超越三次增长上界的原问，并明确一条有效见证必须满足的极限条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first printed term is at Lean index zero. The threshold may be zero, so the guard excludes comparison at printed index zero. The empty sum is zero and every singleton or pair sum is positive.",
+        "correspondence": {
+          "conclusion": "One sequence satisfies the short-sum requirements and has its terms divided by the cube of the one-based index tend to zero.",
+          "correspondence": "The natural-number function uses index zero for the first printed term. At a one-based index k above K, the value stored at k minus one is the term used in the manuscript.",
+          "definitions": "The source forms sums using zero-one coefficients with total at most two. Strictly increasing positive terms handle the empty and singleton sums. Ordered pairs represent two-element choices.",
+          "hypotheses": "All entries are positive integers in strict order. Each pair consists of two distinct indices. The tolerance in the eventual comparison is a positive real number.",
+          "reviewer": "site-review-7Qy31wQi_jBT7AAfn-kQk1Ob9-GHJG_hpBcTzlVTsXs",
+          "scope": "The fixed proposition is the existential subcubic question. The near-quadratic conjecture, the representation-function questions and the higher-order or finite-set questions use different conditions.",
+          "source_statement": "Erdős 1980, printed p. 98, PDF p. 10, first paragraph and the paragraph containing the one-hundred-dollar subcubic question and its proof note."
+        },
+        "dependencies": "The comparison uses the ordinary strict order on natural numbers, real coercions and real multiplication. The fixed literature proof is Cilleruelo's arXiv:1209.0326v2, Theorem 1.2 and Section 2.4. Formal acceptance belongs to the problem repository CI.",
+        "domains": "The sequence and its indices range over natural numbers, the initial term is positive, and the growth comparison is over the reals after coercing the term and the index.",
+        "evidence": {
+          "audit_sha256": "ff9c37ff918c93b4b4cf107e91301a46b94600342eaea972441aca841b4e2a53",
+          "owner_pull_request": 1,
+          "proposal_sha256": "11e6fd31037c7dc4f52d970094aefaabd921ceb85fcdb98bffc68f10ca3719ff"
+        },
+        "nonvacuity": "A function on all natural numbers with strict growth supplies infinitely many distinct terms. Its bounds are required at every index past each finite threshold. Cilleruelo's odd affine image supplies such a witness.",
+        "preparer": "site-publication-4bc7d9289ceb42f832549f3875988c6827806446",
+        "reviewer": "site-review-7Qy31wQi_jBT7AAfn-kQk1Ob9-GHJG_hpBcTzlVTsXs",
+        "source_sha256": "d422ab7bdd6e9a94ae029aaafb43987d1d3db2ae3328d1670194421ba69f45eb",
+        "target_digest": "4f9a46349b5ea5cca68d86fab845bf5e8a975354c501a3aa1f9161d78a6afa4e"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 98 (PDF p. 10). The question offering one hundred dollars and the parenthetical added in proof.",
+        "path": "README.md",
+        "prior_credit": "Erdős posed the subcubic question and credits Miklós Ajtai, János Komlós and Endre Szemerédi with an affirmative answer in the printed proof note. The proof appears in their separate paper. Cilleruelo independently provides a construction whose enumeration has a smaller power exponent than three.",
+        "revision": "4bc7d9289ceb42f832549f3875988c6827806446",
+        "sha256": "d422ab7bdd6e9a94ae029aaafb43987d1d3db2ae3328d1670194421ba69f45eb"
+      },
+      "state": "ready",
+      "target_digest": "4f9a46349b5ea5cca68d86fab845bf5e8a975354c501a3aa1f9161d78a6afa4e"
     }
   }
 }
