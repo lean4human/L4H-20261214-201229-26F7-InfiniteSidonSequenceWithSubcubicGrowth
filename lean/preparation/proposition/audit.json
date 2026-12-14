@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero represents the first term. Every natural number indexes a term, including indices before the growth threshold.",
+      "clause": "infinite-sequence",
+      "conclusion": "The target asks for a single infinite positive increasing sequence with all properties in the source question.",
+      "definitions": "A function from the naturals to the naturals represents a sequence with one entry at every index.",
+      "dependencies": "The existential quantifier binds the argument of the short-sum predicate and of every eventual inequality.",
+      "hypotheses": "The named short-sum predicate and the growth property are conjoined for the same witness.",
+      "nonvacuity": "Strict increase makes the range of the witness infinite, so a finite list or an eventually constant function cannot witness the proposition.",
+      "quantifiers": "One sequence is existentially quantified before all short-sum conditions and all growth tolerances.",
+      "scope_and_credit": "Erdős asks for one subcubic sequence in the paragraph with the reward on printed page 98. Sidon introduced the sequence family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity comparison is imposed at Lean index zero, which is the first printed term, and extends to every later term.",
+      "clause": "positive-increasing-terms",
+      "conclusion": "The conditions give exactly the printed ordering of positive integer terms and ensure that distinct singleton choices have distinct sums.",
+      "definitions": "The type of each entry is the naturals. StrictMono states that increasing indices give strictly increasing entries.",
+      "dependencies": "The target uses the order on natural numbers and the first-term positivity inequality to obtain positivity at every index.",
+      "hypotheses": "The first entry is greater than zero. All subsequent entries exceed that first entry by strict monotonicity.",
+      "nonvacuity": "An infinite set of positive integers has an increasing enumeration, which still contains all of the chosen set.",
+      "quantifiers": "Strict monotonicity governs every pair of indices in increasing order, and initial positivity is required of the same sequence.",
+      "scope_and_credit": "The opening paragraph of Erdős 1980, page 98, gives the starting index and the strict increase for Sidon's definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Common indices between the two pairs are allowed in the comparison. Repeating an index within a pair is excluded by its strict inequality.",
+      "clause": "distinct-pairs",
+      "conclusion": "Equal sums force agreement of both ordered index positions, which is equality of the two selected subsets.",
+      "definitions": "A two-element zero-one selection has a unique increasing pair of indices and contributes the sum of those two terms.",
+      "dependencies": "For the odd affine image, equality of two pair sums cancels the common affine offset and the factor two, reducing to the original Sidon equality.",
+      "hypotheses": "The inequalities i < j and k < l ensure distinct indices in each selection. An equality of the two sums activates the uniqueness condition.",
+      "nonvacuity": "An infinite sequence admits two-element selections at arbitrary indices. Cilleruelo's sum uniqueness holds for distinct pairs as well as repeated-term pairs.",
+      "quantifiers": "All four indices are universally quantified and each represented pair is written in increasing index order.",
+      "scope_and_credit": "Erdős 1980, page 98, requires coefficients in zero or one. Cilleruelo v2, page 1, permits repeated summands and supplies the stronger pair uniqueness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is one empty selection. Its sum differs from every nonempty sum by positivity, and a singleton may have any index.",
+      "clause": "different-lengths",
+      "conclusion": "The lengths zero, one and two give no cross-length collisions. Together with pair uniqueness and strict order this exhausts all short sums.",
+      "definitions": "The empty selection contributes zero. A singleton contributes its positive term and a pair contributes the sum of two positive terms.",
+      "dependencies": "Strict ordering makes singleton sums distinct, positivity separates the empty sum, and parity supplies the cross-length condition for the literature witness.",
+      "hypotheses": "This clause uses the no-pair-singleton equality in the predicate and the positivity and strict order already required of the sequence.",
+      "nonvacuity": "The map b to 2b plus 1 makes all of the positive terms odd. Each two-term sum is even, so all pair-versus-singleton comparisons hold.",
+      "quantifiers": "Each strictly ordered pair of indices is compared with every singleton index, including either of the indices in that pair.",
+      "scope_and_credit": "The 1980 printed short-sum convention compares different lengths. Parity of the affine image supplies this condition from Cilleruelo's construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict guard implies k is positive and prevents truncated natural subtraction from introducing a spurious zeroth printed comparison or a zero denominator.",
+      "clause": "little-o",
+      "conclusion": "The comparison states exactly eventual strict domination by every positive multiple of the cube of the index.",
+      "definitions": "Little o here means that the nonnegative ratio of the one-based term to the cube of its index tends to zero.",
+      "dependencies": "For positive k the real cube is positive, allowing the comparison to be divided by it. Affine scaling and translation preserve the resulting zero limit.",
+      "hypotheses": "The bound is evaluated above a nonnegative integer threshold with positive real tolerance. The sequence value and k are coerced to the reals.",
+      "nonvacuity": "For any finite threshold there are arbitrarily large indices. From Cilleruelo's count the kth term of the odd image grows at most on the order of k to the five-halves power.",
+      "quantifiers": "For the same witness and every real eta greater than zero, a natural threshold K works for every natural k strictly greater than K.",
+      "scope_and_credit": "The exact small-o condition is printed on p. 98. Theorem 1.2 of the fixed Cilleruelo v2 yields a counting exponent larger than one third.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "11e6fd31037c7dc4f52d970094aefaabd921ceb85fcdb98bffc68f10ca3719ff",
+  "repository": "lean4human/L4H-20261214-201229-26F7-InfiniteSidonSequenceWithSubcubicGrowth",
+  "reviewer_operation": "site-review-7Qy31wQi_jBT7AAfn-kQk1Ob9-GHJG_hpBcTzlVTsXs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening paragraph of the 1980 survey, printed page 98, requires all zero-one selections with at most two selected terms to give distinct sums. The empty versus nonempty comparisons follow from positivity, the singleton comparisons from strict increase, the pair comparisons from the first universal clause and the pair versus singleton comparisons from the second universal clause. The existential natural-number sequence represents the infinite sequence. At each printed positive index k, Lean uses the entry at k minus one. The real eta and natural threshold in the target express the printed small-o claim for that same sequence. The proof note reports an affirmative answer, and Cilleruelo v2 provides a complete later proof after passing to an odd affine image and inverting its counting bound.",
+  "source_digest": "d422ab7bdd6e9a94ae029aaafb43987d1d3db2ae3328d1670194421ba69f45eb",
+  "target_id": "proposition"
+}
